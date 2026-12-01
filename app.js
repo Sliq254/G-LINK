@@ -52,7 +52,7 @@
             const matches =
               id === 'support'
                 ? href === '#support' || href === '#contact-us'
-                : href === '/' || href === `#${id}`;
+                : href === '/' || href === './index.html' || href === `#${id}`;
             link.classList.toggle('is-active', matches);
           });
         });

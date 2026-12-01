@@ -513,7 +513,8 @@ function resolveStaticFile(urlPath) {
     }
   }
 
-  const publicFile = path.resolve(PUBLIC_DIR, rel);
+  const publicRel = rel.startsWith('public/') ? rel.slice('public/'.length) : rel;
+  const publicFile = path.resolve(PUBLIC_DIR, publicRel);
   if (publicFile.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(publicFile) && fs.statSync(publicFile).isFile()) {
     return publicFile;
   }

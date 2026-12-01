@@ -64,7 +64,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: url('/assets/aistudio/A_warm_golden_light_illuminates_a_scene_of_young_African_adults_gleefully_shopping_in_a_lively_marke_83cc7571.jpg');
+  background-image: url('./public/assets/aistudio/A_warm_golden_light_illuminates_a_scene_of_young_African_adults_gleefully_shopping_in_a_lively_marke_83cc7571.jpg');
   background-size: cover;
   background-position: center 22%;
   background-repeat: no-repeat;
@@ -72,22 +72,22 @@ body::before {
 }
 
 body.bg-web-dev::before {
-  background-image: url('/assets/backgrounds/bg_web_dev_kenya.jpg');
+  background-image: url('./public/assets/backgrounds/bg_web_dev_kenya.jpg');
   background-position: center 25%;
 }
 
 body.bg-graphic-design::before {
-  background-image: url('/assets/backgrounds/bg_graphic_design_kenya.jpg');
+  background-image: url('./public/assets/backgrounds/bg_graphic_design_kenya.jpg');
   background-position: center 22%;
 }
 
 body.bg-accessories::before {
-  background-image: url('/assets/backgrounds/bg_accessories_kenya.jpg');
+  background-image: url('./public/assets/backgrounds/bg_accessories_kenya.jpg');
   background-position: center 20%;
 }
 
 body.bg-it-solutions::before {
-  background-image: url('/assets/backgrounds/bg_it_solutions_kenya.jpg');
+  background-image: url('./public/assets/backgrounds/bg_it_solutions_kenya.jpg');
   background-position: center 25%;
 }
 
