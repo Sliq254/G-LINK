@@ -527,50 +527,64 @@ function resolveStaticFile(urlPath) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-
-  if (urlPath.startsWith('/api/')) {
-    await handleApiRequest(req, res, urlPath);
-    return;
-  }
-
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Method Not Allowed');
-    return;
-  }
-
-  let targetPath;
   try {
-    targetPath = resolveStaticFile(urlPath);
-  } catch {
-    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Bad Request');
-    return;
-  }
+    const urlPath = (req.url || '/').split('?')[0];
 
-  if (!targetPath) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not Found');
-    return;
-  }
-
-  const ext = path.extname(targetPath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-  fs.readFile(targetPath, (err, data) => {
-    if (err) {
-      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Internal Server Error');
+    if (urlPath.startsWith('/api/')) {
+      await handleApiRequest(req, res, urlPath);
       return;
     }
-    res.writeHead(200, { 'Content-Type': contentType });
-    if (req.method === 'HEAD') {
-      res.end();
-    } else {
-      res.end(data);
+
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Method Not Allowed');
+      return;
     }
-  });
+
+    let targetPath;
+    try {
+      targetPath = resolveStaticFile(urlPath);
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
+
+    if (!targetPath) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
+
+    const ext = path.extname(targetPath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+    fs.readFile(targetPath, (err, data) => {
+      if (err) {
+        if (!res.headersSent) {
+          res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        }
+        res.end('Internal Server Error');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': contentType });
+      if (req.method === 'HEAD') {
+        res.end();
+      } else {
+        res.end(data);
+      }
+    });
+  } catch (err) {
+    console.error('Unhandled request error:', err);
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    }
+    res.end('Internal Server Error');
+  }
+});
+
+server.on('error', (err) => {
+  console.error('Server listen error:', err);
 });
 
 server.listen(PORT, HOST, () => {
