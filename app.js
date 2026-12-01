@@ -48,7 +48,11 @@
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute('id');
           navLinks.forEach((link) => {
-            const matches = link.getAttribute('href') === `#${id}`;
+            const href = link.getAttribute('href');
+            const matches =
+              id === 'support'
+                ? href === '#support' || href === '#contact-us'
+                : href === '/' || href === `#${id}`;
             link.classList.toggle('is-active', matches);
           });
         });

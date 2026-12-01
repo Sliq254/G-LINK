@@ -17,12 +17,26 @@ const MAX_BODY_BYTES = 64 * 1024;
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
-const VALID_TOPICS = new Set(['hotspot', 'pppoe', 'technical', 'coverage', 'other']);
+const VALID_TOPICS = new Set([
+  'hotspot',
+  'pppoe',
+  'technical',
+  'coverage',
+  'web_dev',
+  'graphic_design',
+  'accessories',
+  'other'
+]);
 const VALID_STATUSES = new Set(['new', 'in_progress', 'resolved']);
 const PUBLIC_ROOT_FILES = new Set([
   'index.html',
   'styles.css',
   'app.js',
+  'it-solutions.html',
+  'it-solutions.js',
+  'web-development.html',
+  'graphic-design.html',
+  'accessories.html',
   'admin.html',
   'admin.css',
   'admin.js'
@@ -482,6 +496,10 @@ function resolveStaticFile(urlPath) {
   let cleanPath = decodeURIComponent(urlPath);
   if (cleanPath === '/') cleanPath = '/index.html';
   if (cleanPath === '/admin' || cleanPath === '/admin/') cleanPath = '/admin.html';
+  if (cleanPath === '/it-solutions' || cleanPath === '/it-solutions/') cleanPath = '/it-solutions.html';
+  if (cleanPath === '/web-development' || cleanPath === '/web-development/') cleanPath = '/web-development.html';
+  if (cleanPath === '/graphic-design' || cleanPath === '/graphic-design/') cleanPath = '/graphic-design.html';
+  if (cleanPath === '/accessories' || cleanPath === '/accessories/') cleanPath = '/accessories.html';
 
   const rel = cleanPath.replace(/^\/+/, '');
   if (!rel || rel.startsWith('data/') || rel.startsWith('.')) {

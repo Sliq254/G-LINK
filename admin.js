@@ -6,6 +6,9 @@
     pppoe: 'Home PPPoe Installation',
     technical: 'Technical Support',
     coverage: 'Coverage Check',
+    web_dev: 'Web Development',
+    graphic_design: 'Graphic Design',
+    accessories: 'Computer Accessories',
     other: 'Other'
   };
 
